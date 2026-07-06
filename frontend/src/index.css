@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Design tokens: validated dataviz palette + Apple-ish neutral chrome.
+   Series colors validated with the dataviz six-checks script (CVD ΔE 73.6). */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-plane: #f9f9f7; /* page background */
+  --color-surface: #fcfcfb; /* cards / chart surface */
+  --color-ink: #0b0b0b;
+  --color-ink-2: #52514e;
+  --color-ink-3: #898781;
+  --color-hairline: #e1e0d9;
+  --color-baseline: #c3c2b7;
+
+  --color-series-index: #2a78d6; /* satellite fullness index */
+  --color-series-index-band: #cde2fb;
+  --color-series-eia: #1baf7a; /* EIA ground truth */
+  --color-series-wti: #4a3aa7; /* WTI price */
+
+  --color-good: #0ca30c;
+  --color-warn: #fab219;
+  --color-crit: #d03b3b;
+}
+
+html {
+  background: var(--color-plane);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* hairline card used everywhere */
+.card {
+  background: var(--color-surface);
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 1rem;
+}
+
+/* rendered agent-report markdown */
+.md {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--color-ink);
+}
+.md h2 {
+  margin: 1.1em 0 0.35em;
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.md h2:first-child {
+  margin-top: 0;
+}
+.md p {
+  margin: 0.4em 0;
+}
+.md ul,
+.md ol {
+  margin: 0.4em 0;
+  padding-left: 1.4em;
+  list-style: disc;
+}
+.md li {
+  margin: 0.2em 0;
+}
+.md strong {
+  font-weight: 600;
+}
+.md code {
+  background: rgba(11, 11, 11, 0.05);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 12px;
+}

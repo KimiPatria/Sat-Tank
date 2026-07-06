@@ -1,0 +1,30 @@
+[project]
+name = "oilstorage-backend"
+version = "0.1.0"
+description = "Satellite Oil Storage Intelligence — agent backend (inference only, never trains)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlmodel>=0.0.22",
+    "httpx>=0.27",
+    "rasterio>=1.4",
+    "numpy>=2.0",
+    "pillow>=10.4",
+    "onnxruntime>=1.20",
+    "pydantic-settings>=2.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+package = false
